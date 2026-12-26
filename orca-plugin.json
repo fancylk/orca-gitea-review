@@ -1,0 +1,80 @@
+{
+  "manifestVersion": 2,
+  "id": "gitea-review",
+  "name": "Gitea PR Review",
+  "version": "1.0.0",
+  "description": "Browse and review Gitea pull requests in Orca: file tree, per-file diff, viewed tracking and a confirmed merge.",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "gitea-review",
+        "title": "Gitea PR Review",
+        "icon": "blocks",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "settings": [
+      {
+        "key": "giteaBaseUrl",
+        "title": "Gitea 服务地址",
+        "description": "Gitea 服务根地址，例如 https://gitea.example.com",
+        "type": "string",
+        "default": ""
+      },
+      {
+        "key": "repo",
+        "title": "仓库",
+        "description": "owner/name，例如 acme/example-repo",
+        "type": "string",
+        "default": ""
+      },
+      {
+        "key": "mergeMethod",
+        "title": "默认合并方式",
+        "description": "合并 PR 时默认选中的方式（仍需在面板里二次确认）",
+        "type": "string",
+        "default": "squash",
+        "enum": [
+          "squash",
+          "merge",
+          "rebase",
+          "rebase-merge",
+          "fast-forward-only"
+        ],
+        "enumLabels": [
+          "squash",
+          "merge",
+          "rebase",
+          "rebase-merge",
+          "fast-forward-only"
+        ]
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "secrets:own"
+    }
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/fancylk/orca-gitea-review",
+  "author": {
+    "name": "fancylk"
+  }
+}
